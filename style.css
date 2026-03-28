@@ -1,0 +1,362 @@
+/* Importamos fuentes bonitas y modernas */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+/* --- Reset Básico y Variables de Color Lila --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --lila-muy-suave: #f3e8ff;
+    --lila-suave: #e9d5ff;
+    --lila-principal: #a855f7;
+    /* Un morado vibrante pero dulce */
+    --lila-oscuro: #7e22ce;
+    --texto: #333333;
+    --blanco: #ffffff;
+    --fuente-titulos: 'Dancing Script', cursive;
+    /* Fuente manuscrita romántica */
+    --fuente-texto: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: var(--fuente-texto);
+    background-color: var(--lila-muy-suave);
+    color: var(--texto);
+    line-height: 1.6;
+    overflow-x: hidden;
+    /* Evita scrolls horizontales raros */
+}
+
+.contenedor {
+    width: 90%;
+    /* Ancho adaptable a celular */
+    max-width: 600px;
+    /* Para que no se estire mucho en tablets */
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* --- Header / Inicio --- */
+header {
+    background-color: var(--blanco);
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 3px solid var(--lila-suave);
+    box-shadow: 0 4px 10px rgba(168, 85, 247, 0.1);
+}
+
+header h1 {
+    font-family: var(--fuente-titulos);
+    font-size: 2.8rem;
+    color: var(--lila-oscuro);
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1rem;
+    color: #666;
+    font-weight: 300;
+}
+
+.corazon-decorativo {
+    display: inline-block;
+    font-size: 1.5rem;
+    margin-top: 10px;
+}
+
+/* --- Estilos de la Línea de Tiempo (Mobile First) --- */
+.linea-de-tiempo {
+    position: relative;
+    padding: 30px 0;
+}
+
+/* La línea vertical central */
+.linea-central {
+    position: absolute;
+    width: 4px;
+    background-color: var(--lila-suave);
+    top: 0;
+    bottom: 0;
+    left: 20px;
+    /* Alineada a la izquierda en celular */
+    border-radius: 2px;
+}
+
+/* Contenedor de cada recuerdo */
+.recuerdo {
+    position: relative;
+    margin-bottom: 40px;
+    padding-left: 50px;
+    /* Espacio para la línea y el punto */
+}
+
+/* El punto decorativo en la línea */
+.punto {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background-color: var(--lila-principal);
+    border: 3px solid var(--blanco);
+    border-radius: 50%;
+    left: 14px;
+    /* Centrado sobre la línea */
+    top: 5px;
+    z-index: 2;
+    box-shadow: 0 0 5px rgba(168, 85, 247, 0.5);
+}
+
+/* La fecha arriba del cuadro */
+.fecha {
+    font-size: 0.9rem;
+    color: var(--lila-oscuro);
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: inline-block;
+    background-color: var(--lila-suave);
+    padding: 2px 10px;
+    border-radius: 15px;
+}
+
+/* El cuadro de contenido blanco */
+.contenido {
+    background-color: var(--blanco);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(168, 85, 247, 0.1);
+}
+
+.imagen-recuerdo {
+    width: 100%;
+    /* Imagen responsive al ancho del cuadro */
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.contenido h2 {
+    color: var(--lila-principal);
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+
+.contenido p {
+    font-size: 0.95rem;
+    color: #555;
+    font-weight: 300;
+}
+
+/* --- Sección Final / Disculpa --- */
+.seccion-final {
+    margin-top: 50px;
+    margin-bottom: 50px;
+    padding: 0 10px;
+}
+
+.carta-disculpa {
+    background-color: var(--blanco);
+    padding: 30px;
+    border-radius: 20px;
+    border: 2px solid var(--lila-principal);
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(168, 85, 247, 0.2);
+    background-image: linear-gradient(to bottom right, #ffffff, #faf5ff);
+}
+
+.carta-disculpa h2 {
+    font-family: var(--fuente-titulos);
+    font-size: 2.5rem;
+    color: var(--lila-oscuro);
+    margin-bottom: 20px;
+}
+
+.carta-disculpa p {
+    font-size: 1rem;
+    color: #444;
+    margin-bottom: 15px;
+    font-weight: 300;
+}
+
+.firma {
+    font-family: var(--fuente-titulos);
+    font-size: 1.8rem;
+    color: var(--lila-principal);
+    margin-top: 25px;
+}
+
+/* --- Animaciones de Scroll --- */
+
+/* Estado inicial: oculto y desplazado un poco hacia abajo */
+.recuerdo {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+    /* Una transición suave de casi un segundo */
+}
+
+/* Estado final: visible y en su posición original */
+.recuerdo.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* También podemos animar la carta de disculpa */
+.seccion-final {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 1s ease-out;
+}
+
+.seccion-final.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* --- Pantalla de Inicio y Botón de Audio --- */
+.pantalla-inicio {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--lila-muy-suave);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    /* Para que quede por encima de todo */
+    transition: opacity 1s ease;
+    /* Desvanecimiento suave */
+}
+
+.btn-corazon {
+    background-color: var(--lila-principal);
+    color: var(--blanco);
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+    font-family: var(--fuente-texto);
+    animation: latido 1.5s infinite;
+    /* Efecto de latido */
+}
+
+/* Animación del corazón latiendo */
+@keyframes latido {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Clase para ocultar la pantalla suavemente */
+.oculto {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =========================================
+   Nuevos Estilos: Polaroid y Máquina de Escribir
+   ========================================= */
+
+/* --- 1. Efecto Polaroid --- */
+/* (Para probarlo, añade la clase 'polaroid' a cada div 'recuerdo' en tu HTML) */
+
+/* Contenedor principal del recuerdo (con clase .polaroid) */
+.recuerdo.polaroid {
+    transition: transform 0.5s ease-out, opacity 0.8s ease-out;
+    /* Animación de scroll + rotación */
+}
+
+/* El cuadro de contenido blanco, ahora con forma de Polaroid */
+.recuerdo.polaroid .contenido {
+    padding: 12px 12px 35px 12px;
+    /* Más espacio abajo para el efecto de borde grueso */
+    border-radius: 2px;
+    /* Menos redondeado, más papel */
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    /* Sombra más profunda para relieve */
+
+}
+
+
+/* La imagen dentro de la Polaroid */
+.recuerdo.polaroid .imagen-recuerdo {
+    border-radius: 0;
+    /* Sin bordes redondeados */
+    border: 4px solid #fff;
+    /* Borde blanco grueso alrededor de la foto */
+    margin-bottom: 10px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+    /* Ligera sombra interna en la foto */
+}
+
+/* Títulos y textos dentro de la Polaroid (ajuste de tamaño) */
+.recuerdo.polaroid .contenido h2 {
+    font-size: 1.1rem;
+    margin-top: 5px;
+}
+
+.recuerdo.polaroid .contenido p {
+    font-size: 0.85rem;
+}
+
+/* --- 2. Efecto Máquina de Escribir (Cursor) --- */
+
+/* El contenedor donde se escribirá el texto */
+#texto-disculpa-maquina {
+    /* Ya no necesitamos display: inline ni position: relative, 
+       así que podemos dejarlo vacío o con el estilo de texto que prefieras */
+    line-height: 1.8;
+    /* Le da un buen espacio entre las líneas para que se lea bonito */
+}
+
+/* El cursor parpadeante */
+#texto-disculpa-maquina::after {
+    content: '|';
+    color: var(--lila-principal);
+    font-weight: bold;
+    margin-left: 2px;
+    /* Un pequeñito espacio para que no pegue con la última letra */
+    animation: parpadeo-cursor 0.8s infinite;
+}
+
+/* Animación del parpadeo del cursor (se mantiene igual) */
+@keyframes parpadeo-cursor {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Animación del parpadeo del cursor */
+@keyframes parpadeo-cursor {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
